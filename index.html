@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ludovic NDI — Remote Engineer | IoT • Full-Stack • Cybersecurity</title>
+  <meta name="description" content="IoT & Full-Stack Engineer focused on secure connected systems. Remote-ready. Open-source mindset. Cybersecurity-first." />
+
+  <style>
+    :root{
+      --bg: #070A0F;
+      --panel: rgba(255,255,255,.06);
+      --panel2: rgba(255,255,255,.08);
+      --txt: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.68);
+      --line: rgba(255,255,255,.12);
+      --glow: rgba(255,255,255,.16);
+      --radius: 18px;
+      --shadow: 0 20px 60px rgba(0,0,0,.45);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: var(--sans);
+      color: var(--txt);
+      background: radial-gradient(900px 500px at 10% 10%, rgba(255,255,255,.10), transparent 60%),
+                  radial-gradient(900px 500px at 90% 20%, rgba(255,255,255,.08), transparent 55%),
+                  radial-gradient(900px 700px at 50% 90%, rgba(255,255,255,.07), transparent 60%),
+                  var(--bg);
+      overflow-x:hidden;
+    }
+
+    /* Subtle animated grid */
+    .grid{
+      position:fixed; inset:0; pointer-events:none; opacity:.35;
+      background:
+        linear-gradient(to right, rgba(255,255,255,.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,.06) 1px, transparent 1px);
+      background-size: 80px 80px;
+      mask-image: radial-gradient(circle at 50% 10%, black 0%, transparent 70%);
+      animation: drift 12s linear infinite;
+    }
+    @keyframes drift{
+      from{transform:translateY(0)}
+      to{transform:translateY(80px)}
+    }
+
+    header{
+      position:sticky; top:0; z-index:10;
+      backdrop-filter: blur(14px);
+      background: rgba(7,10,15,.55);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav{
+      max-width:1100px; margin:0 auto; padding:14px 18px;
+      display:flex; align-items:center; justify-content:space-between; gap:14px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      letter-spacing:.2px;
+    }
+    .dot{
+      width:10px; height:10px; border-radius:999px; background: rgba(255,255,255,.85);
+      box-shadow: 0 0 30px rgba(255,255,255,.3);
+    }
+    .brand b{font-weight:700}
+    .brand span{color:var(--muted); font-size:13px}
+
+    .nav a{
+      color: var(--muted);
+      text-decoration:none;
+      font-size:14px;
+      padding:8px 10px;
+      border-radius:12px;
+      border:1px solid transparent;
+    }
+    .nav a:hover{
+      color: var(--txt);
+      border-color: var(--line);
+      background: rgba(255,255,255,.04);
+    }
+
+    main{max-width:1100px; margin:0 auto; padding:46px 18px 80px}
+    .hero{
+      display:grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap:18px;
+      align-items:stretch;
+    }
+    @media (max-width: 920px){
+      .hero{grid-template-columns:1fr}
+    }
+
+    .card{
+      background: linear-gradient(180deg, var(--panel), rgba(255,255,255,.03));
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:22px;
+      position:relative;
+      overflow:hidden;
+    }
+    .card:before{
+      content:"";
+      position:absolute; inset:-1px;
+      background: radial-gradient(420px 240px at 20% 0%, rgba(255,255,255,.12), transparent 60%);
+      opacity:.55;
+      pointer-events:none;
+    }
+    .kicker{
+      display:inline-flex; align-items:center; gap:10px;
+      font-family: var(--mono);
+      font-size:12px;
+      color: rgba(255,255,255,.72);
+      border:1px solid var(--line);
+      padding:7px 10px;
+      border-radius:999px;
+      background: rgba(255,255,255,.03);
+    }
+    h1{
+      margin:14px 0 10px;
+      font-size: 44px;
+      line-height:1.06;
+      letter-spacing:-.6px;
+    }
+    .subtitle{
+      margin:0 0 18px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height:1.6;
+      max-width: 62ch;
+    }
+    .chips{
+      display:flex; flex-wrap:wrap; gap:10px; margin-top:16px;
+    }
+    .chip{
+      font-size:12px;
+      font-family: var(--mono);
+      color: rgba(255,255,255,.8);
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      padding:8px 10px;
+      border-radius: 999px;
+      white-space:nowrap;
+    }
+    .actions{
+      display:flex; flex-wrap:wrap; gap:10px; margin-top:18px;
+    }
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      gap:10px;
+      padding:10px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      color: var(--txt);
+      text-decoration:none;
+      font-size: 14px;
+    }
+    .btn:hover{background: rgba(255,255,255,.07)}
+    .btn.primary{
+      background: rgba(255,255,255,.88);
+      color: #0A0D12;
+      border-color: rgba(255,255,255,.65);
+    }
+    .btn.primary:hover{background: rgba(255,255,255,.96)}
+    .btn small{color: rgba(255,255,255,.6)}
+    .mono{font-family:var(--mono)}
+
+    .side .block{
+      display:flex; flex-direction:column; gap:12px;
+    }
+    .metric{
+      padding:14px;
+      border-radius: 16px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+    }
+    .metric b{display:block; font-size:18px}
+    .metric span{color:var(--muted); font-size:13px; line-height:1.4}
+
+    section{
+      margin-top:18px;
+      display:grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap:18px;
+    }
+    @media (max-width: 920px){
+      section{grid-template-columns:1fr}
+    }
+    .section-title{
+      grid-column: 1 / -1;
+      display:flex; align-items:center; justify-content:space-between;
+      gap:12px;
+      margin-top: 12px;
+    }
+    .section-title h2{
+      margin:0;
+      font-size:16px;
+      letter-spacing:.2px;
+      color: rgba(255,255,255,.86);
+    }
+    .section-title p{margin:0; color:var(--muted); font-size:13px}
+
+    .item h3{
+      margin: 0 0 8px;
+      font-size: 14px;
+      letter-spacing:.2px;
+    }
+    .item p{
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+    .tags{
+      display:flex; flex-wrap:wrap; gap:8px;
+    }
+    .tag{
+      font-family: var(--mono);
+      font-size: 11px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      padding: 6px 8px;
+      border-radius: 999px;
+      color: rgba(255,255,255,.78);
+    }
+
+    .footer{
+      margin-top: 30px;
+      padding-top: 18px;
+      border-top:1px solid var(--line);
+      color: var(--muted);
+      font-size: 12.5px;
+      display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    }
+
+    /* Command palette-ish */
+    .cmd{
+      margin-top: 14px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(255,255,255,.03);
+      padding: 10px 12px;
+      display:flex; align-items:center; gap:10px;
+      color: rgba(255,255,255,.75);
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+    .kbd{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.06);
+      padding: 4px 8px;
+      border-radius: 10px;
+      color: rgba(255,255,255,.86);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="grid"></div>
+
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <span class="dot"></span>
+        <div>
+          <b>Ludovic NDI</b><br/>
+          <span>Remote Engineer • IoT • Full-Stack • Cybersecurity</span>
+        </div>
+      </div>
+      <nav style="display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end">
+        <a href="#work">Work</a>
+        <a href="#stack">Stack</a>
+        <a href="#contact">Contact</a>
+        <a href="https://github.com/<YOUR_GITHUB_USERNAME>">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="card">
+        <div class="kicker">SYSTEMS • SECURITY • OSS • REMOTE</div>
+        <h1>Engineering secure, connected systems from embedded to cloud.</h1>
+        <p class="subtitle">
+          I build production-style IoT and full-stack platforms with a <b>security-first mindset</b>.
+          My work spans embedded devices (Arduino/ESP32), APIs, cloud integration, and reliable deployment patterns.
+          I’m passionate about IoT, AI, and Robotics — and I can spend hours iterating until the system is clean,
+          reproducible, and resilient.
+        </p>
+
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/<YOUR_GITHUB_USERNAME>">View GitHub</a>
+          <a class="btn" href="<YOUR_LINKEDIN_URL>">LinkedIn</a>
+          <a class="btn" href="mailto:<YOUR_EMAIL>">Email</a>
+          <a class="btn" href="#work"><span class="mono">Explore</span> <small>projects</small></a>
+        </div>
+
+        <div class="chips">
+          <div class="chip">IoT Architecture</div>
+          <div class="chip">Secure APIs</div>
+          <div class="chip">Threat Modeling</div>
+          <div class="chip">ESP32 / Arduino</div>
+          <div class="chip">Cloud-Connected Systems</div>
+          <div class="chip">OSS-friendly</div>
+        </div>
+
+        <div class="cmd" aria-hidden="true">
+          <span>Tip:</span>
+          <span class="kbd">Ctrl</span><span>+</span><span class="kbd">K</span>
+          <span>to highlight quick actions</span>
+        </div>
+      </div>
+
+      <div class="card side">
+        <div class="block">
+          <div class="metric">
+            <b>Security-First</b>
+            <span>Google Cybersecurity Certificate • defense-in-depth mindset</span>
+          </div>
+          <div class="metric">
+            <b>Remote-Ready</b>
+            <span>Documentation, async collaboration, reproducible workflows</span>
+          </div>
+          <div class="metric">
+            <b>Systems Thinking</b>
+            <span>Embedded → network → backend → cloud → UX</span>
+          </div>
+          <div class="metric">
+            <b>Hands-On Builder</b>
+            <span>Prototypes + production-style repos with real constraints</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section id="work">
+      <div class="section-title">
+        <h2>Featured Work</h2>
+        <p>Replace placeholders with your real projects.</p>
+      </div>
+
+      <div class="card item">
+        <h3>Secure IoT Pipeline</h3>
+        <p>Device telemetry → broker/API → dashboard. Focus on reliability, observability, and secure transport.</p>
+        <div class="tags">
+          <span class="tag">ESP32</span><span class="tag">MQTT</span><span class="tag">API</span><span class="tag">Security</span>
+        </div>
+      </div>
+
+      <div class="card item">
+        <h3>Full-Stack Platform</h3>
+        <p>Authentication, database, cloud functions, and a clean deployment-ready structure.</p>
+        <div class="tags">
+          <span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Firebase</span><span class="tag">CI-ready</span>
+        </div>
+      </div>
+
+      <div class="card item">
+        <h3>Robotics / R&amp;D Prototypes</h3>
+        <p>Experimental builds and system explorations across IoT, robotics, and AI-adjacent infrastructure.</p>
+        <div class="tags">
+          <span class="tag">Robotics</span><span class="tag">AI</span><span class="tag">Sensors</span><span class="tag">System Design</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="stack">
+      <div class="section-title">
+        <h2>Stack</h2>
+        <p>Core tools I use to ship and secure systems.</p>
+      </div>
+
+      <div class="card item">
+        <h3>Languages</h3>
+        <p>Python · JavaScript · C/C++ · Bash</p>
+        <div class="tags">
+          <span class="tag">Python</span><span class="tag">JS</span><span class="tag">C/C++</span><span class="tag">Bash</span>
+        </div>
+      </div>
+
+      <div class="card item">
+        <h3>IoT & Embedded</h3>
+        <p>Arduino · ESP32 · sensors · protocols · telemetry</p>
+        <div class="tags">
+          <span class="tag">Arduino</span><span class="tag">ESP32</span><span class="tag">MQTT</span><span class="tag">Protocols</span>
+        </div>
+      </div>
+
+      <div class="card item">
+        <h3>Security</h3>
+        <p>Threat modeling · hardening · secure architecture · risk analysis</p>
+        <div class="tags">
+          <span class="tag">Threat Model</span><span class="tag">Hardening</span><span class="tag">Defense-in-Depth</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="section-title">
+        <h2>Contact</h2>
+        <p>Keep it direct and recruiter-friendly.</p>
+      </div>
+
+      <div class="card item" style="grid-column: 1 / -1;">
+        <h3>Let’s connect</h3>
+        <p>
+          For remote roles, OSS collaboration, or engineering discussions:
+          <br/>
+          <span class="mono">Email:</span> <a class="btn" style="margin-top:10px" href="mailto:<YOUR_EMAIL>"><YOUR_EMAIL></a>
+          <a class="btn" style="margin-top:10px" href="<YOUR_LINKEDIN_URL>">LinkedIn</a>
+          <a class="btn" style="margin-top:10px" href="https://github.com/<YOUR_GITHUB_USERNAME>">GitHub</a>
+        </p>
+      </div>
+    </section>
+
+    <div class="footer">
+      <div>© <span id="year"></span> Ludovic NDI • Built for GitHub Pages</div>
+      <div class="mono">Security-first • Systems-oriented • Remote-ready</div>
+    </div>
+  </main>
+
+  <script>
+    // small, safe JS: year + quick highlight (Ctrl+K)
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    window.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        document.querySelectorAll(".btn").forEach(btn => btn.style.outline = "2px solid rgba(255,255,255,.35)");
+        setTimeout(() => document.querySelectorAll(".btn").forEach(btn => btn.style.outline = "none"), 800);
+      }
+    });
+  </script>
+</body>
+</html>
